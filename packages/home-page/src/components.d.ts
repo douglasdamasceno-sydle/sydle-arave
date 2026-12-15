@@ -31,6 +31,17 @@ export namespace Components {
     }
     interface SyLibPhotoGallery {
     }
+    /**
+     * "Destine seu Imposto de Renda": seção da home e faixa de aviso do topo, as duas alimentadas pelo documento
+     * publicado na classe "Documento" do SYDLE ONE (apresentação em PDF, prazo e destaques).
+     */
+    interface SyLibTaxDonation {
+        /**
+          * "section" é a seção completa; "banner" é só a faixa de aviso do topo da home.
+          * @default 'section'
+         */
+        "variant": 'section' | 'banner';
+    }
 }
 export interface SyLibContactModalCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -39,6 +50,10 @@ export interface SyLibContactModalCustomEvent<T> extends CustomEvent<T> {
 export interface SyLibPhotoGalleryCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLSyLibPhotoGalleryElement;
+}
+export interface SyLibTaxDonationCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLSyLibTaxDonationElement;
 }
 declare global {
     interface HTMLSyLibContactModalElementEventMap {
@@ -87,11 +102,36 @@ declare global {
         prototype: HTMLSyLibPhotoGalleryElement;
         new (): HTMLSyLibPhotoGalleryElement;
     };
+    interface HTMLSyLibTaxDonationElementEventMap {
+        "syLibTaxDonationEmpty": void;
+        "syLibTaxDonationReady": void;
+        "syLibTaxDonationContact": void;
+        "syLibTaxDonationGoto": void;
+    }
+    /**
+     * "Destine seu Imposto de Renda": seção da home e faixa de aviso do topo, as duas alimentadas pelo documento
+     * publicado na classe "Documento" do SYDLE ONE (apresentação em PDF, prazo e destaques).
+     */
+    interface HTMLSyLibTaxDonationElement extends Components.SyLibTaxDonation, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLSyLibTaxDonationElementEventMap>(type: K, listener: (this: HTMLSyLibTaxDonationElement, ev: SyLibTaxDonationCustomEvent<HTMLSyLibTaxDonationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLSyLibTaxDonationElementEventMap>(type: K, listener: (this: HTMLSyLibTaxDonationElement, ev: SyLibTaxDonationCustomEvent<HTMLSyLibTaxDonationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLSyLibTaxDonationElement: {
+        prototype: HTMLSyLibTaxDonationElement;
+        new (): HTMLSyLibTaxDonationElement;
+    };
     interface HTMLElementTagNameMap {
         "sy-lib-contact-modal": HTMLSyLibContactModalElement;
         "sy-lib-events-calendar": HTMLSyLibEventsCalendarElement;
         "sy-lib-home": HTMLSyLibHomeElement;
         "sy-lib-photo-gallery": HTMLSyLibPhotoGalleryElement;
+        "sy-lib-tax-donation": HTMLSyLibTaxDonationElement;
     }
 }
 declare namespace LocalJSX {
@@ -126,11 +166,41 @@ declare namespace LocalJSX {
          */
         "onSyLibPhotoGalleryEmpty"?: (event: SyLibPhotoGalleryCustomEvent<void>) => void;
     }
+    /**
+     * "Destine seu Imposto de Renda": seção da home e faixa de aviso do topo, as duas alimentadas pelo documento
+     * publicado na classe "Documento" do SYDLE ONE (apresentação em PDF, prazo e destaques).
+     */
+    interface SyLibTaxDonation {
+        /**
+          * "Falar com a captação": a home abre o formulário de parceiro institucional.
+         */
+        "onSyLibTaxDonationContact"?: (event: SyLibTaxDonationCustomEvent<void>) => void;
+        /**
+          * Não há documento publicado e dentro do prazo: a home esconde seção, faixa e link do rodapé.
+         */
+        "onSyLibTaxDonationEmpty"?: (event: SyLibTaxDonationCustomEvent<void>) => void;
+        /**
+          * Link da faixa: a home leva o visitante até a seção.
+         */
+        "onSyLibTaxDonationGoto"?: (event: SyLibTaxDonationCustomEvent<void>) => void;
+        /**
+          * Há documento para mostrar: a home mostra o link do rodapé.
+         */
+        "onSyLibTaxDonationReady"?: (event: SyLibTaxDonationCustomEvent<void>) => void;
+        /**
+          * "section" é a seção completa; "banner" é só a faixa de aviso do topo da home.
+          * @default 'section'
+         */
+        "variant"?: 'section' | 'banner';
+    }
 
     interface SyLibContactModalAttributes {
         "open": boolean;
         "defaultSubject": string;
         "kind": ContactKind;
+    }
+    interface SyLibTaxDonationAttributes {
+        "variant": 'section' | 'banner';
     }
 
     interface IntrinsicElements {
@@ -138,6 +208,7 @@ declare namespace LocalJSX {
         "sy-lib-events-calendar": SyLibEventsCalendar;
         "sy-lib-home": SyLibHome;
         "sy-lib-photo-gallery": SyLibPhotoGallery;
+        "sy-lib-tax-donation": Omit<SyLibTaxDonation, keyof SyLibTaxDonationAttributes> & { [K in keyof SyLibTaxDonation & keyof SyLibTaxDonationAttributes]?: SyLibTaxDonation[K] } & { [K in keyof SyLibTaxDonation & keyof SyLibTaxDonationAttributes as `attr:${K}`]?: SyLibTaxDonationAttributes[K] } & { [K in keyof SyLibTaxDonation & keyof SyLibTaxDonationAttributes as `prop:${K}`]?: SyLibTaxDonation[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -148,6 +219,11 @@ declare module "@stencil/core" {
             "sy-lib-events-calendar": LocalJSX.IntrinsicElements["sy-lib-events-calendar"] & JSXBase.HTMLAttributes<HTMLSyLibEventsCalendarElement>;
             "sy-lib-home": LocalJSX.IntrinsicElements["sy-lib-home"] & JSXBase.HTMLAttributes<HTMLSyLibHomeElement>;
             "sy-lib-photo-gallery": LocalJSX.IntrinsicElements["sy-lib-photo-gallery"] & JSXBase.HTMLAttributes<HTMLSyLibPhotoGalleryElement>;
+            /**
+             * "Destine seu Imposto de Renda": seção da home e faixa de aviso do topo, as duas alimentadas pelo documento
+             * publicado na classe "Documento" do SYDLE ONE (apresentação em PDF, prazo e destaques).
+             */
+            "sy-lib-tax-donation": LocalJSX.IntrinsicElements["sy-lib-tax-donation"] & JSXBase.HTMLAttributes<HTMLSyLibTaxDonationElement>;
         }
     }
 }

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-18T18:56:21",
+  "timestamp": "2026-12-15T17:42:01",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.44.0",
@@ -195,12 +195,14 @@
       "states": [],
       "dependents": [],
       "dependencies": [
+        "sy-lib-tax-donation",
         "sy-lib-events-calendar",
         "sy-lib-photo-gallery",
         "sy-lib-contact-modal"
       ],
       "dependencyGraph": {
         "sy-lib-home": [
+          "sy-lib-tax-donation",
           "sy-lib-events-calendar",
           "sy-lib-photo-gallery",
           "sy-lib-contact-modal"
@@ -245,6 +247,124 @@
       "dependencyGraph": {
         "sy-lib-home": [
           "sy-lib-photo-gallery"
+        ]
+      }
+    },
+    {
+      "filePath": "src/components/tax-donation/tax-donation.tsx",
+      "encapsulation": "shadow",
+      "tag": "sy-lib-tax-donation",
+      "readme": "# sy-lib-tax-donation\n\n\n",
+      "docs": "\"Destine seu Imposto de Renda\": seção da home e faixa de aviso do topo, as duas alimentadas pelo documento\npublicado na classe \"Documento\" do SYDLE ONE (apresentação em PDF, prazo e destaques).",
+      "docsTags": [],
+      "usage": {},
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"banner\" | \"section\"",
+          "complexType": {
+            "original": "'section' | 'banner'",
+            "resolved": "\"banner\" | \"section\"",
+            "references": {}
+          },
+          "mutable": false,
+          "attr": "variant",
+          "reflectToAttr": false,
+          "docs": "\"section\" é a seção completa; \"banner\" é só a faixa de aviso do topo da home.",
+          "docsTags": [
+            {
+              "name": "default",
+              "text": "'section'"
+            }
+          ],
+          "default": "'section'",
+          "values": [
+            {
+              "value": "banner",
+              "type": "string"
+            },
+            {
+              "value": "section",
+              "type": "string"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "getter": false,
+          "setter": false
+        }
+      ],
+      "methods": [],
+      "events": [
+        {
+          "event": "syLibTaxDonationContact",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "\"Falar com a captação\": a home abre o formulário de parceiro institucional.",
+          "docsTags": []
+        },
+        {
+          "event": "syLibTaxDonationEmpty",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Não há documento publicado e dentro do prazo: a home esconde seção, faixa e link do rodapé.",
+          "docsTags": []
+        },
+        {
+          "event": "syLibTaxDonationGoto",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Link da faixa: a home leva o visitante até a seção.",
+          "docsTags": []
+        },
+        {
+          "event": "syLibTaxDonationReady",
+          "detail": "void",
+          "bubbles": true,
+          "complexType": {
+            "original": "void",
+            "resolved": "void",
+            "references": {}
+          },
+          "cancelable": true,
+          "composed": true,
+          "docs": "Há documento para mostrar: a home mostra o link do rodapé.",
+          "docsTags": []
+        }
+      ],
+      "listeners": [],
+      "styles": [],
+      "slots": [],
+      "parts": [],
+      "states": [],
+      "dependents": [
+        "sy-lib-home"
+      ],
+      "dependencies": [],
+      "dependencyGraph": {
+        "sy-lib-home": [
+          "sy-lib-tax-donation"
         ]
       }
     }

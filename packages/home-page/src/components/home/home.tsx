@@ -110,6 +110,7 @@ const SPONSOR_SECONDS_PER_CARD = 3.5;
 const SPONSOR_MARQUEE_DURATION = `${SPONSOR_LOOP.length * SPONSOR_SECONDS_PER_CARD}s`;
 
 const ASSOCIATE_SUBJECT = 'Quero me associar à ARAVE';
+const TAX_DONATION_SUBJECT = 'Quero destinar Imposto de Renda ao CARAVELA';
 
 @Component({
   tag: 'sy-lib-home',
@@ -123,13 +124,25 @@ export class Home {
   @State() sponsorsPaused = false;
   /* Sem nenhum álbum publicado, a seção da galeria e o link do rodapé somem */
   @State() galleryEmpty = false;
+  /* Só aparece o link do rodapé quando há documento do Imposto de Renda publicado */
+  @State() taxReady = false;
+  /* Assunto que o formulário de parceiro abre preenchido (vazio no convite geral, preenchido no CARAVELA) */
+  @State() sponsorSubject = '';
 
   private activitiesEl?: HTMLElement;
   private eventsEl?: HTMLElement;
   private galleryEl?: HTMLElement;
+  private taxEl?: HTMLElement;
 
   private openContact = () => (this.contactOpen = true);
-  private openSponsorContact = () => (this.sponsorOpen = true);
+  private openSponsorContact = () => {
+    this.sponsorSubject = '';
+    this.sponsorOpen = true;
+  };
+  private openTaxContact = () => {
+    this.sponsorSubject = TAX_DONATION_SUBJECT;
+    this.sponsorOpen = true;
+  };
   private closeSponsor = () => (this.sponsorOpen = false);
   private scrollToActivities = () => this.activitiesEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   /* Leva também o foco para o título da seção, para o próximo Tab continuar de lá */
@@ -140,7 +153,15 @@ export class Home {
   };
   private scrollToEvents = () => this.scrollToSection(this.eventsEl);
   private scrollToGallery = () => this.scrollToSection(this.galleryEl);
+  /* O título da seção fica dentro do shadow DOM do componente: o foco vai buscá-lo lá */
+  private scrollToTax = () => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.taxEl?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    this.taxEl?.shadowRoot?.querySelector<HTMLElement>('.section-title')?.focus({ preventScroll: true });
+  };
   private hideGallery = () => (this.galleryEmpty = true);
+  private showTax = () => (this.taxReady = true);
+  private hideTax = () => (this.taxReady = false);
 
   private get showGallery() {
     return isGalleryApiConfigured() && !this.galleryEmpty;
@@ -241,6 +262,11 @@ export class Home {
     return (
       <Host>
         <div class="arave-landing-page">
+          {/* Aviso do Imposto de Renda enquanto o prazo está aberto (documento publicado no SYDLE ONE) */}
+          {this.taxReady && (
+            <sy-lib-tax-donation variant="banner" onSyLibTaxDonationGoto={this.scrollToTax}></sy-lib-tax-donation>
+          )}
+
           {/* Hero: texto à esquerda, foto da turma à direita */}
           <section class="hero-section">
             <div class="hero-inner container">
@@ -457,6 +483,14 @@ export class Home {
             </section>
           )}
 
+          {/* Destinação do Imposto de Renda (apresentação CARAVELA, publicada na classe "Documento" do SYDLE ONE) */}
+          <sy-lib-tax-donation
+            ref={(el) => (this.taxEl = el)}
+            onSyLibTaxDonationReady={this.showTax}
+            onSyLibTaxDonationEmpty={this.hideTax}
+            onSyLibTaxDonationContact={this.openTaxContact}
+          ></sy-lib-tax-donation>
+
           {/* Parceiros institucionais */}
           <section class="sponsors-section">
             <div class="container text-center">
@@ -640,6 +674,13 @@ export class Home {
                         </button>
                       </li>
                     )}
+                    {this.taxReady && (
+                      <li>
+                        <button type="button" class="footer-link" onClick={this.scrollToTax}>
+                          Destine seu Imposto de Renda
+                        </button>
+                      </li>
+                    )}
                   </ul>
                 </div>
 
@@ -698,8 +739,10 @@ export class Home {
           onSyLibContactModalClose={this.closeContact}
         ></sy-lib-contact-modal>
 
+        {/* defaultSubject antes de open, como no modal de associação */}
         <sy-lib-contact-modal
           kind="sponsor"
+          defaultSubject={this.sponsorSubject}
           open={this.sponsorOpen}
           onSyLibContactModalClose={this.closeSponsor}
         ></sy-lib-contact-modal>
