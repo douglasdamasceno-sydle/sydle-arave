@@ -1,7 +1,7 @@
 import { CustomAPI, DefaultRestService } from '@sydle/ui-api';
 
 /**
- * Configuração da API no SYDLE ONE: classe "Documento" do pacote "Documentos" (br.com.arave.documents),
+ * Configuração da API no SYDLE ONE: classe "Sugestão de destinação" do pacote "Apresentação - Portal" (br.com.arave.documents),
  * com os métodos públicos `listDocuments` e `document` (scripts de referência em `home-page/sydle-one/`).
  * Se ficar vazio, a seção "Destine seu Imposto de Renda" não aparece na home.
  */

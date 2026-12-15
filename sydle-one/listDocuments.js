@@ -1,5 +1,5 @@
 /**
- * Método público `listDocuments` da classe "Documento" (Documento, pacote "Documentos", br.com.arave.documents) —
+ * Método público `listDocuments` da classe "Sugestão de destinação" (pacote "Apresentação - Portal", br.com.arave.documents) —
  * devolve os documentos publicados e dentro do prazo para a seção "Destine seu Imposto de Renda" da landing page.
  *
  * Classe: 6b2171cce9dcff7f1f83d303 (vai em `DOCUMENTS_API_CLASS_ID`, packages/home-page/src/services/documents-api.ts).
@@ -17,7 +17,7 @@
 
 /* ===== Configuração ===== */
 
-// Classe "Documento" (br.com.arave.documents.Documento)
+// Classe "Sugestão de destinação" (br.com.arave.documents.Documento)
 const DOCUMENT_CLASS_ID = '6b2171cce9dcff7f1f83d303';
 
 // Brasília está em UTC-3 o ano todo (sem horário de verão desde 2019)

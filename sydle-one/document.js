@@ -1,5 +1,5 @@
 /**
- * Método público `document` da classe "Documento" (Documento, pacote "Documentos", br.com.arave.documents) —
+ * Método público `document` da classe "Sugestão de destinação" (pacote "Apresentação - Portal", br.com.arave.documents) —
  * devolve o arquivo (PDF) de um documento publicado e dentro do prazo. A URL deste método vai direto no
  * <iframe src> / <a href> da home, porque o campo Arquivo não é acessível para visitantes anônimos.
  *
@@ -16,7 +16,7 @@
 
 /* ===== Configuração ===== */
 
-// Classe "Documento" (br.com.arave.documents.Documento)
+// Classe "Sugestão de destinação" (br.com.arave.documents.Documento)
 const DOCUMENT_CLASS_ID = '6b2171cce9dcff7f1f83d303';
 
 // Brasília está em UTC-3 o ano todo (sem horário de verão desde 2019)
