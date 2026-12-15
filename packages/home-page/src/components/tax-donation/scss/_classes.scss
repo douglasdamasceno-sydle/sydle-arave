@@ -45,11 +45,10 @@ button {
 /* --- FAIXA DE AVISO (topo da home) --- */
 .banner {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
+  gap: 12px;
   align-items: center;
   justify-content: center;
-  padding: 10px 24px;
+  padding: 8px 16px;
   color: var(--arave-purple-darker);
   background: var(--arave-yellow-main);
 }
@@ -58,35 +57,82 @@ button {
   display: flex;
   gap: 10px;
   align-items: center;
+  min-width: 0;
   margin: 0;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  text-wrap: balance;
+  line-height: 1.25;
+}
+
+.banner-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: rgb(255 255 255 / 45%);
+  border-radius: 50%;
 
   svg {
-    flex-shrink: 0;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.banner-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  strong {
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+
+  small {
+    font-size: 0.75rem;
+    opacity: 0.8;
   }
 }
 
 .banner-link {
-  min-height: 44px;
-  padding: 0 4px;
-  font-size: 0.9375rem;
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0 16px;
+  font-size: 0.8125rem;
   font-weight: 800;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  background: none;
+  color: var(--arave-white);
+  white-space: nowrap;
+  background: var(--arave-purple-darker);
   border: 0;
+  border-radius: 999px;
+  transition: background 0.2s;
 
   &:hover {
-    text-decoration-thickness: 2px;
+    background: var(--arave-purple-main);
   }
 
   &:focus-visible {
     outline-color: var(--arave-purple-darker);
+  }
+}
+
+@media (width >= 640px) {
+  .banner {
+    gap: 20px;
+    padding: 10px 24px;
+  }
+
+  .banner-copy {
+    flex-direction: row;
+    gap: 8px;
+    align-items: baseline;
+
+    strong {
+      font-size: 0.9375rem;
+    }
+
+    small {
+      font-size: 0.875rem;
+    }
   }
 }
 

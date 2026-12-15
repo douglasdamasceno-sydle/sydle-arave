@@ -123,10 +123,12 @@ export class TaxDonation {
     return (
       <div class="banner" role="region" aria-label="Aviso: destinação do Imposto de Renda">
         <p class="banner-text">
-          {renderIcon('heart')}
-          <span>
-            <strong>Destine parte do seu Imposto de Renda à ARAVE.</strong>
-            {deadline ? ` Empresas: até ${deadline}.` : ''}
+          <span class="banner-icon" aria-hidden="true">
+            {renderIcon('heart')}
+          </span>
+          <span class="banner-copy">
+            <strong>Destine seu Imposto de Renda à ARAVE</strong>
+            {deadline && <small>Empresas: até {deadline}</small>}
           </span>
         </p>
         <button type="button" class="banner-link" onClick={this.emitGoto}>
