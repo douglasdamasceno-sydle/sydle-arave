@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Ícone do serviço "Publicar fotos" (mesmo estilo do "Cadastro de eventos": desenho roxo e selo amarelo (cores do distintivo ARAVE) com +) -->
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ede5f7"/>
+      <stop offset="1" stop-color="#f8f5fc"/>
+    </linearGradient>
+    <clipPath id="quadro">
+      <rect x="18" y="26" width="84" height="64" rx="6"/>
+    </clipPath>
+  </defs>
+  <!-- foto de trás -->
+  <rect x="26" y="14" width="88" height="68" rx="9" fill="#c9b6e4" transform="rotate(8 70 48)"/>
+  <!-- foto da frente -->
+  <rect x="10" y="18" width="100" height="80" rx="10" fill="#3f1b6c"/>
+  <rect x="18" y="26" width="84" height="64" rx="6" fill="url(#ceu)"/>
+  <g clip-path="url(#quadro)">
+    <circle cx="82" cy="44" r="8" fill="#ffb800"/>
+    <path d="M18 90 L46 56 L64 76 L76 64 L102 90 Z" fill="#8b6bbf"/>
+    <path d="M18 90 L46 56 L58 70 L40 90 Z" fill="#5a2898"/>
+  </g>
+  <!-- selo + -->
+  <circle cx="98" cy="98" r="22" fill="#ffb800" stroke="#ffffff" stroke-width="5"/>
+  <path d="M98 87 V109 M87 98 H109" stroke="#3f1b6c" stroke-width="6" stroke-linecap="round"/>
+</svg>

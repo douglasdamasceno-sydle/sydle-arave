@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Ícone do serviço "Gerar comprovante de pagamento" (estilo do "Publicar fotos": desenho roxo e selo amarelo (cores do distintivo ARAVE)) -->
+  <!-- recibo com borda serrilhada embaixo -->
+  <path d="M20 12 a8 8 0 0 1 8-8 H92 a8 8 0 0 1 8 8 V112 l-8-6 -8 6 -8-6 -8 6 -8-6 -8 6 -8-6 -8 6 -8-6 -8 6 Z" fill="#3f1b6c"/>
+  <path d="M28 14 H92 V98 l-4-3 -8 6 -8-6 -8 6 -8-6 -8 6 -8-6 -8 6 -4-3 Z" fill="#f8f5fc"/>
+  <!-- cifrão -->
+  <circle cx="60" cy="36" r="14" fill="#ede5f7"/>
+  <text x="60" y="43" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#5a2898">$</text>
+  <!-- linhas -->
+  <rect x="36" y="58" width="48" height="6" rx="3" fill="#c9b6e4"/>
+  <rect x="36" y="70" width="36" height="6" rx="3" fill="#c9b6e4"/>
+  <rect x="36" y="82" width="28" height="6" rx="3" fill="#8b6bbf"/>
+  <!-- selo ✓ -->
+  <circle cx="98" cy="98" r="22" fill="#ffb800" stroke="#ffffff" stroke-width="5"/>
+  <path d="M88 98 L95 105 L109 90" fill="none" stroke="#3f1b6c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
